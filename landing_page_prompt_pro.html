@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Prompt TikTok AI Pro — Konten Viral untuk UMKM Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hijau: #0A5C36;
+    --hijau-muda: #1A8C56;
+    --lime: #C8F050;
+    --krem: #FAF6F0;
+    --gelap: #0D1B0F;
+    --teks: #2A2A2A;
+    --abu: #8A8A8A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--krem);
+    color: var(--teks);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 16px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(10,92,54,0.1);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--hijau); }
+  .nav-cta {
+    background: var(--hijau); color: var(--lime);
+    padding: 10px 24px; border-radius: 100px;
+    font-weight: 500; font-size: 14px; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,92,54,0.3); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    background: var(--gelap);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,140,86,0.3) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 80%, rgba(200,240,80,0.1) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(200,240,80,1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(200,240,80,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 900px; text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,240,80,0.15);
+    border: 1px solid rgba(200,240,80,0.4);
+    color: var(--lime);
+    padding: 8px 20px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+    margin-bottom: 32px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(44px, 8vw, 88px);
+    font-weight: 800;
+    line-height: 1.0;
+    color: #fff;
+    margin-bottom: 12px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 span { color: var(--lime); }
+
+  .hero-sub {
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 48px;
+    line-height: 1.5;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 48px;
+    margin-bottom: 56px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px; font-weight: 800;
+    color: var(--lime); display: block;
+  }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+  .hero-cta-group {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--lime); color: var(--gelap);
+    padding: 18px 40px; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 40px rgba(200,240,80,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(200,240,80,0.5); }
+
+  .btn-secondary {
+    background: transparent; color: #fff;
+    padding: 18px 40px; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.2);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+  /* ── MASALAH ── */
+  .masalah {
+    padding: 100px 40px;
+    background: #fff;
+  }
+
+  .section-label {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.15em;
+    color: var(--hijau-muda); text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .masalah-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+
+  .masalah h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 48px); font-weight: 800;
+    line-height: 1.2; color: var(--gelap);
+    margin-bottom: 24px;
+  }
+
+  .masalah h2 em { color: var(--hijau-muda); font-style: normal; }
+
+  .masalah-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .masalah-list li {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 20px; border-radius: 12px;
+    background: #FFF5F5; border-left: 3px solid #FF5252;
+    font-size: 15px; line-height: 1.5;
+  }
+  .masalah-list li .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  .solusi-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .solusi-list li {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 20px; border-radius: 12px;
+    background: #F0FFF5; border-left: 3px solid var(--hijau-muda);
+    font-size: 15px; line-height: 1.5;
+  }
+
+  /* ── ISI PRODUK ── */
+  .isi {
+    padding: 100px 40px;
+    background: var(--krem);
+  }
+
+  .isi-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px); font-weight: 800;
+    color: var(--gelap); margin-bottom: 12px;
+  }
+  .section-header p { font-size: 18px; color: var(--abu); }
+
+  .bab-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .bab-card {
+    background: #fff; border-radius: 20px;
+    padding: 28px; border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .bab-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+  .bab-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--hijau), var(--lime));
+  }
+
+  .bab-num {
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+    color: var(--hijau-muda); letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .bab-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .bab-count {
+    display: inline-block;
+    background: var(--krem); color: var(--hijau);
+    padding: 4px 12px; border-radius: 100px;
+    font-size: 13px; font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .bab-desc { font-size: 14px; color: var(--abu); line-height: 1.6; }
+
+  /* ── CONTOH PROMPT ── */
+  .contoh {
+    padding: 100px 40px;
+    background: var(--gelap);
+    overflow: hidden;
+  }
+
+  .contoh-inner { max-width: 900px; margin: 0 auto; }
+
+  .contoh .section-header h2 { color: #fff; }
+  .contoh .section-header p { color: rgba(255,255,255,0.5); }
+
+  .prompt-demo {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; overflow: hidden;
+    margin-top: 48px;
+  }
+
+  .prompt-tabs {
+    display: flex; border-bottom: 1px solid rgba(255,255,255,0.1);
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    padding: 14px 24px; font-size: 13px; font-weight: 500;
+    color: rgba(255,255,255,0.4); background: none; border: none;
+    cursor: pointer; white-space: nowrap;
+    transition: color 0.2s; border-bottom: 2px solid transparent;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active { color: var(--lime); border-bottom-color: var(--lime); }
+
+  .tab-content { display: none; padding: 32px; }
+  .tab-content.active { display: block; }
+
+  .prompt-box {
+    background: rgba(200,240,80,0.05);
+    border: 1px solid rgba(200,240,80,0.2);
+    border-radius: 12px; padding: 20px; margin-bottom: 20px;
+  }
+
+  .prompt-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--lime); text-transform: uppercase; margin-bottom: 10px; }
+
+  .prompt-text {
+    font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.8);
+    font-style: italic;
+  }
+
+  .hasil-box {
+    background: rgba(26,140,86,0.1);
+    border: 1px solid rgba(26,140,86,0.3);
+    border-radius: 12px; padding: 20px;
+  }
+
+  .hasil-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--hijau-muda); text-transform: uppercase; margin-bottom: 10px; }
+
+  .hasil-text { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+
+  /* ── BONUS ── */
+  .bonus {
+    padding: 100px 40px;
+    background: linear-gradient(135deg, var(--hijau) 0%, #0D4D2A 100%);
+  }
+
+  .bonus-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+  .bonus .section-header h2 { color: #fff; }
+  .bonus .section-header p { color: rgba(255,255,255,0.6); }
+
+  .bonus-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px; margin-top: 48px;
+  }
+
+  .bonus-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 32px 24px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+  .bonus-card:hover { background: rgba(255,255,255,0.12); }
+
+  .bonus-icon { font-size: 40px; margin-bottom: 16px; }
+  .bonus-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700;
+    color: #fff; margin-bottom: 8px; }
+  .bonus-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+  .bonus-tag {
+    display: inline-block; margin-top: 12px;
+    background: var(--lime); color: var(--gelap);
+    padding: 4px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 700;
+  }
+
+  /* ── HARGA ── */
+  .harga {
+    padding: 100px 40px;
+    background: #fff;
+  }
+
+  .harga-inner { max-width: 680px; margin: 0 auto; text-align: center; }
+
+  .harga-card {
+    background: var(--gelap);
+    border-radius: 32px; padding: 56px 48px;
+    position: relative; overflow: hidden;
+    margin-top: 48px;
+  }
+
+  .harga-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(200,240,80,0.15) 0%, transparent 60%);
+  }
+
+  .harga-badge {
+    display: inline-block;
+    background: rgba(200,240,80,0.15); border: 1px solid rgba(200,240,80,0.3);
+    color: var(--lime); padding: 6px 18px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; margin-bottom: 24px;
+  }
+
+  .harga-normal {
+    font-size: 20px; color: rgba(255,255,255,0.4);
+    text-decoration: line-through; margin-bottom: 8px;
+  }
+
+  .harga-promo {
+    font-family: 'Syne', sans-serif;
+    font-size: 72px; font-weight: 800;
+    color: var(--lime); line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .harga-sub { font-size: 16px; color: rgba(255,255,255,0.5); margin-bottom: 40px; }
+
+  .harga-includes {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-bottom: 40px; text-align: left;
+  }
+
+  .harga-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 15px; color: rgba(255,255,255,0.8);
+  }
+  .harga-item .check {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(200,240,80,0.15); border: 1px solid rgba(200,240,80,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--lime); flex-shrink: 0;
+  }
+
+  .btn-beli {
+    display: block; width: 100%;
+    background: var(--lime); color: var(--gelap);
+    padding: 20px; border-radius: 16px;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px;
+    text-decoration: none; text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 60px rgba(200,240,80,0.3);
+  }
+  .btn-beli:hover { transform: translateY(-3px); box-shadow: 0 16px 60px rgba(200,240,80,0.5); }
+
+  .garansi { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 20px; }
+
+  /* ── COUNTDOWN ── */
+  .countdown-bar {
+    background: var(--lime); color: var(--gelap);
+    padding: 14px; text-align: center;
+    font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+    position: sticky; top: 65px; z-index: 90;
+  }
+
+  #timer { font-size: 18px; }
+
+  /* ── FAQ ── */
+  .faq { padding: 80px 40px; background: var(--krem); }
+  .faq-inner { max-width: 700px; margin: 0 auto; }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding: 24px 0;
+  }
+
+  .faq-q {
+    font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700;
+    color: var(--gelap); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px;
+  }
+
+  .faq-toggle { font-size: 20px; color: var(--hijau); flex-shrink: 0; transition: transform 0.2s; }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+  .faq-a {
+    font-size: 15px; color: var(--abu); line-height: 1.7;
+    margin-top: 12px; display: none;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gelap); color: rgba(255,255,255,0.5);
+    padding: 48px 40px; text-align: center;
+    font-size: 14px;
+  }
+  footer strong { color: var(--lime); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-stats { gap: 24px; }
+    .masalah-grid { grid-template-columns: 1fr; gap: 40px; }
+    .bonus-grid { grid-template-columns: 1fr; }
+    .harga-card { padding: 36px 24px; }
+    .harga-promo { font-size: 52px; }
+    .masalah, .isi, .contoh, .bonus, .harga, .faq { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">🤖 PromptPro</div>
+  <a href="#beli" class="nav-cta">Beli Sekarang →</a>
+</nav>
+
+<!-- COUNTDOWN -->
+<div class="countdown-bar">
+  ⚡ Harga Launching berakhir dalam: <span id="timer">23:59:47</span> — Hemat Rp 100.000!
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 #1 Prompt Pack TikTok untuk UMKM Indonesia</div>
+    <h1>100 Prompt<br><span>TikTok AI</span><br>Pro</h1>
+    <p class="hero-sub">Konten viral dalam 5 menit.<br>Tanpa bingung mau bikin apa. Tanpa bayar tim konten.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">100</span>
+        <span class="stat-label">Prompt Siap Pakai</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">8</span>
+        <span class="stat-label">Kategori Konten</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3+</span>
+        <span class="stat-label">Bonus Niche Template</span>
+      </div>
+    </div>
+    <div class="hero-cta-group">
+      <a href="#beli" class="btn-primary">🛒 Beli Rp 49.000 →</a>
+      <a href="#contoh" class="btn-secondary">Lihat Contoh Prompt</a>
+    </div>
+  </div>
+</section>
+
+<!-- MASALAH vs SOLUSI -->
+<section class="masalah">
+  <div class="masalah-grid">
+    <div class="reveal">
+      <div class="section-label">Apakah kamu mengalami ini?</div>
+      <h2>Capek mikir <em>konten</em> setiap hari?</h2>
+      <ul class="masalah-list">
+        <li><span class="icon">😩</span> <span>Buka TikTok, bingung mau buat konten apa hari ini</span></li>
+        <li><span class="icon">⏰</span> <span>Habis waktu berjam-jam hanya untuk nulis caption</span></li>
+        <li><span class="icon">📉</span> <span>Konten dibuat tapi views tetap sedikit, tidak ada yang beli</span></li>
+        <li><span class="icon">💸</span> <span>Bayar tim konten mahal tapi hasilnya biasa saja</span></li>
+        <li><span class="icon">🤯</span> <span>Sudah coba AI tapi tidak tahu cara minta yang bener</span></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="section-label">Dengan 100 Prompt AI Pro</div>
+      <h2>Konten viral <em>lebih mudah</em> dari sebelumnya</h2>
+      <ul class="solusi-list">
+        <li><span class="icon">✅</span> <span>Tinggal copy-paste prompt, AI langsung buat kontennya</span></li>
+        <li><span class="icon">✅</span> <span>Caption, hashtag, skrip video siap dalam 30 detik</span></li>
+        <li><span class="icon">✅</span> <span>Cocok untuk SEMUA niche: kuliner, fashion, pertanian, dan lainnya</span></li>
+        <li><span class="icon">✅</span> <span>Bisa pakai ChatGPT, Gemini, Claude — AI apapun yang kamu suka</span></li>
+        <li><span class="icon">✅</span> <span>Sekali beli, pakai selamanya untuk semua kontenmu</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ISI PRODUK -->
+<section class="isi">
+  <div class="isi-inner">
+    <div class="section-header reveal">
+      <div class="section-label">Isi Lengkap</div>
+      <h2>Apa yang kamu dapat?</h2>
+      <p>8 bab prompt + bonus template eksklusif per niche</p>
+    </div>
+    <div class="bab-grid">
+      <div class="bab-card reveal">
+        <div class="bab-num">BAB 01</div>
+        <div class="bab-title">Cara Pakai Prompt</div>
+        <div class="bab-count">Panduan lengkap</div>
+        <div class="bab-desc">Tutorial step-by-step cara menggunakan prompt untuk hasil maksimal di semua platform AI.</div>
+      </div>
+      <div class="bab-card reveal">
+        <div class="bab-num">BAB 02</div>
+        <div class="bab-title">Ide Konten</div>
+        <div class="bab-count">20 Prompt</div>
+        <div class="bab-desc">Dari konten mingguan, trending, edukasi, sampai behind-the-scenes yang membuat audiens ketagihan.</div>
+      </div>
+      <div class="bab-card reveal">
+        <div class="bab-num">BAB 03</div>
+        <div class="bab-title">Caption & Hashtag</div>
+        <div class="bab-count">20 Prompt</div>
+        <div class="bab-desc">Caption story-telling, hook stop-scroll, dan riset hashtag per niche yang sudah terbukti.</div>
+      </div>
+      <div class="bab-card reveal">
+        <div class="bab-num">BAB 04</div>
+        <div class="bab-title">Skrip Video</div>
+        <div class="bab-count">15 Prompt</div>
+        <div class="bab-desc">Skrip 30 detik, 60 detik, tutorial step-by-step yang membuat penonton nonton sampai habis.</div>
+      </div>
+      <div class="bab-card reveal">
+        <div class="bab-num">BAB 05</div>
+        <div class="bab-title">Hook Pembuka</div>
+        <div class="bab-count">15 Prompt</div>
+        <div class="bab-desc">Hook curiosity gap, data & fakta, dan hook emosional yang stop scroll dalam 3 detik pertama.</div>
+      </div>
+      <div class="bab-card reveal">
+        <div class="bab-num">BAB 06</div>
+        <div class="bab-title">CTA & Closing</div>
+        <div class="bab-count">10 Prompt</div>
+        <div class="bab-desc">Call-to-action yang meningkatkan comment, follow, share, dan penjualan secara natural.</div>
+      </div>
+      <div class="bab-card reveal">
+        <div class="bab-num">BAB 07</div>
+        <div class="bab-title">Analisa Kompetitor</div>
+        <div class="bab-count">10 Prompt</div>
+        <div class="bab-desc">Temukan celah di pasar dan strategi untuk tampil beda dari kompetitor di niche kamu.</div>
+      </div>
+      <div class="bab-card reveal">
+        <div class="bab-num">BAB 08</div>
+        <div class="bab-title">Jadwal & Strategi</div>
+        <div class="bab-count">10 Prompt</div>
+        <div class="bab-desc">Jadwal konten bulanan otomatis dan strategi posting yang membuat algoritma TikTok suka.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTOH PROMPT -->
+<section class="contoh" id="contoh">
+  <div class="contoh-inner">
+    <div class="section-header reveal">
+      <div class="section-label" style="color:rgba(200,240,80,0.7)">Preview Produk</div>
+      <h2>Contoh Prompt & Hasilnya</h2>
+      <p>Lihat sendiri betapa mudahnya membuat konten dengan prompt ini</p>
+    </div>
+    <div class="prompt-demo reveal">
+      <div class="prompt-tabs">
+        <button class="tab-btn active" onclick="showTab('ide')">💡 Ide Konten</button>
+        <button class="tab-btn" onclick="showTab('caption')">✍️ Caption</button>
+        <button class="tab-btn" onclick="showTab('hook')">🪝 Hook</button>
+        <button class="tab-btn" onclick="showTab('skrip')">🎬 Skrip</button>
+      </div>
+      <div id="tab-ide" class="tab-content active">
+        <div class="prompt-box">
+          <div class="prompt-label">📋 Prompt #02 — Ide Konten Viral</div>
+          <div class="prompt-text">"Buatkan 5 ide konten TikTok untuk minggu ini untuk bisnis [NAMA BISNIS] yang menjual [PRODUK]. Target: [TARGET]. Format: Judul + Hook pembuka + 3 poin isi + CTA."</div>
+        </div>
+        <div class="hasil-box">
+          <div class="hasil-label">✅ Contoh Hasil (diisi untuk toko pupuk)</div>
+          <div class="hasil-text">
+            📹 <strong>IDE 1:</strong> "Kenapa tanamanmu layu padahal sudah disiram?"<br>
+            🪝 Hook: "90% petani salah menyiram — ini faktanya..."<br>
+            📌 Isi: Penyebab layu, solusi pupuk organik, before-after<br>
+            💡 CTA: "Comment MINTA kalau mau tutorial lengkapnya!"<br><br>
+            📹 <strong>IDE 2:</strong> "Petani ini panen 3x lebih banyak — rahasianya?"<br>
+            🪝 Hook: "Bukan pupuk mahal, bukan lahan luas..."<br>
+            📌 Isi: Teknik pemupukan, waktu tepat, jenis tanah...
+          </div>
+        </div>
+      </div>
+      <div id="tab-caption" class="tab-content">
+        <div class="prompt-box">
+          <div class="prompt-label">📋 Prompt #06 — Caption Hook Stop Scroll</div>
+          <div class="prompt-text">"Buatkan 5 variasi caption TikTok untuk video [DESKRIPSI] untuk bisnis [NAMA BISNIS]. Hook kuat 1 kalimat, ada curiosity gap, 15-20 hashtag relevan, CTA spesifik."</div>
+        </div>
+        <div class="hasil-box">
+          <div class="hasil-label">✅ Contoh Hasil</div>
+          <div class="hasil-text">
+            Banyak yang tidak tahu cara ini... 🌿<br><br>
+            Setelah 7 hari pakai teknik ini, tanaman cabe saya berbuah lebat padahal tetangga pada gagal panen.<br><br>
+            Rahasianya bukan pupuk mahal. Ini yang saya pakai 👇<br><br>
+            #pupukorganik #pertaniancabe #tipspertanian #carapupukcabe #pertanianindonesia
+          </div>
+        </div>
+      </div>
+      <div id="tab-hook" class="tab-content">
+        <div class="prompt-box">
+          <div class="prompt-label">📋 Prompt #11 — Hook Curiosity Gap</div>
+          <div class="prompt-text">"Buatkan 10 variasi hook pembuka TikTok untuk topik [TOPIK] yang menciptakan curiosity gap kuat. Jangan ungkap jawabannya — buat penonton HARUS nonton."</div>
+        </div>
+        <div class="hasil-box">
+          <div class="hasil-label">✅ 5 dari 10 Contoh Hasil</div>
+          <div class="hasil-text">
+            🪝 "Satu kesalahan ini bikin 90% petani gagal panen..."<br>
+            🪝 "Kenapa tetangga saya bisa panen 2x lebih banyak padahal lahannya lebih kecil?"<br>
+            🪝 "Petani sukses tidak akan pernah kasih tahu kamu ini..."<br>
+            🪝 "Saya hampir buang ini sebelum tahu nilainya yang sebenarnya"<br>
+            🪝 "3 tahun gagal panen — sampai saya temukan ini secara tidak sengaja"
+          </div>
+        </div>
+      </div>
+      <div id="tab-skrip" class="tab-content">
+        <div class="prompt-box">
+          <div class="prompt-label">📋 Prompt #09 — Skrip Video 60 Detik</div>
+          <div class="prompt-text">"Buatkan skrip TikTok 60 detik untuk [NAMA BISNIS] tentang [TOPIK]. Struktur: Hook 0-3 dtk, Isi 3-50 dtk, CTA 50-60 dtk. Sertakan petunjuk visual dan text overlay."</div>
+        </div>
+        <div class="hasil-box">
+          <div class="hasil-label">✅ Contoh Hasil</div>
+          <div class="hasil-text">
+            🎬 <strong>[0-3 dtk]</strong> (close up daun layu) "Kenapa tanaman kamu tetap kuning meski sudah disiram?"<br><br>
+            📖 <strong>[3-50 dtk]</strong> (cut ke tangan pegang tanah) "Masalahnya bukan kurang air, tapi kelebihan air membunuh akar. Ini 3 tanda tanaman kamu kelebihan air..." <br><br>
+            🎯 <strong>[50-60 dtk]</strong> "Coba cara ini dan comment hasilnya di bawah! Link produk di bio 👇"<br><br>
+            📝 <strong>Text Overlay:</strong> "Salah menyiram?" / "3 Tanda bahaya" / "Solusi mudah"
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus">
+  <div class="bonus-inner">
+    <div class="section-header reveal">
+      <div class="section-label" style="color:rgba(200,240,80,0.7)">Gratis Untuk Kamu</div>
+      <h2>Bonus Eksklusif</h2>
+      <p>Tambahan yang membuat produk ini 3x lebih bernilai</p>
+    </div>
+    <div class="bonus-grid">
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">🍽️</div>
+        <div class="bonus-title">Template Kuliner</div>
+        <div class="bonus-desc">Prompt khusus untuk warung, restoran, catering, dan bisnis kuliner lainnya.</div>
+        <div class="bonus-tag">BONUS</div>
+      </div>
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">👗</div>
+        <div class="bonus-title">Template Fashion</div>
+        <div class="bonus-desc">Prompt untuk toko baju, batik, hijab, dan semua bisnis fashion Indonesia.</div>
+        <div class="bonus-tag">BONUS</div>
+      </div>
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">💄</div>
+        <div class="bonus-title">Template Skincare</div>
+        <div class="bonus-desc">Prompt untuk brand kecantikan, skincare, dan produk perawatan diri.</div>
+        <div class="bonus-tag">BONUS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section class="harga" id="beli">
+  <div class="harga-inner">
+    <div class="section-header reveal">
+      <div class="section-label">Investasi Satu Kali</div>
+      <h2>Harga yang tidak masuk akal murahnya</h2>
+    </div>
+    <div class="harga-card reveal">
+      <div class="harga-badge">🔥 Harga Launching — Terbatas!</div>
+      <div class="harga-normal">Rp 149.000</div>
+      <div class="harga-promo">Rp49rb</div>
+      <div class="harga-sub">Bayar sekali, pakai selamanya</div>
+      <div class="harga-includes">
+        <div class="harga-item"><div class="check">✓</div> 100 Prompt TikTok AI Pro (PDF + DOCX)</div>
+        <div class="harga-item"><div class="check">✓</div> 8 Bab lengkap dari ide sampai strategi</div>
+        <div class="harga-item"><div class="check">✓</div> Bonus template niche kuliner, fashion, skincare</div>
+        <div class="harga-item"><div class="check">✓</div> Cocok untuk ChatGPT, Gemini, Claude, semua AI</div>
+        <div class="harga-item"><div class="check">✓</div> Update gratis seumur hidup</div>
+        <div class="harga-item"><div class="check">✓</div> Bisa langsung dipakai hari ini</div>
+      </div>
+      <a href="https://tokopedia.com" target="_blank" class="btn-beli">🛒 Beli Sekarang di Tokopedia →</a>
+      <div class="garansi">🔒 Pembayaran aman via Tokopedia · Produk dikirim otomatis via chat</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <div class="section-header reveal" style="text-align:center; margin-bottom:48px;">
+      <div class="section-label">Ada Pertanyaan?</div>
+      <h2>FAQ</h2>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Apakah ini cocok untuk pemula yang belum pernah pakai AI?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Ya! Buku ini dibuat khusus untuk yang baru mulai. Ada panduan lengkap cara pakai prompt di BAB 1. Kamu tinggal copy, ganti bagian dalam kurung, dan paste ke AI — semudah itu.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        AI apa yang harus saya pakai?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Semua bisa! ChatGPT (gratis/berbayar), Google Gemini (gratis), Claude, atau AI lainnya. Prompt ini dirancang untuk bekerja di semua platform AI populer.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Apakah ini berlaku untuk semua niche bisnis?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Ya! Setiap prompt punya bagian [NAMA BISNIS] dan [PRODUK] yang bisa kamu ganti sesuai bisnismu. Plus ada bonus template khusus untuk kuliner, fashion, dan skincare.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Bagaimana cara mendapatkan produknya setelah beli?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Setelah pembayaran dikonfirmasi, file PDF dan DOCX langsung dikirim via chat Tokopedia. Biasanya dalam 1-5 menit sudah bisa didownload.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Apakah ada garansi?
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">Ya! Kalau dalam 7 hari kamu merasa prompt ini tidak berguna, hubungi kami dan kami akan refund penuh. Tapi jujur saja — hampir tidak ada yang meminta refund karena hasilnya nyata!</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>PromptPro Indonesia</strong> · Produk Digital · Semua Hak Dilindungi</p>
+  <p style="margin-top:8px;">Dibuat dengan ❤️ untuk UMKM Indonesia</p>
+</footer>
+
+<script>
+  // Countdown
+  function updateTimer() {
+    const now = new Date();
+    const midnight = new Date(now);
+    midnight.setHours(23, 59, 59, 0);
+    const diff = midnight - now;
+    const h = Math.floor(diff / 3600000).toString().padStart(2,'0');
+    const m = Math.floor((diff % 3600000) / 60000).toString().padStart(2,'0');
+    const s = Math.floor((diff % 60000) / 1000).toString().padStart(2,'0');
+    document.getElementById('timer').textContent = `${h}:${m}:${s}`;
+  }
+  setInterval(updateTimer, 1000);
+  updateTimer();
+
+  // Tabs
+  function showTab(name) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // FAQ
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
